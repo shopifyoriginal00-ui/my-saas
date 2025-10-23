@@ -1,12 +1,9 @@
-const express = require('express');
-const app = express();
-
-app.get('/', (req, res) => {
-  res.send(`
+module.exports = (req, res) => {
+  const html = `
     <!DOCTYPE html>
     <html>
     <head>
-      <title>My First SaaS - Email Validator</title>
+      <title>Email Validator Pro - Free Tool</title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>
         * {
@@ -166,24 +163,6 @@ app.get('/', (req, res) => {
           color: #000;
         }
         
-        .launch-badge {
-          background: #FF4757;
-          color: white;
-          padding: 5px 15px;
-          border-radius: 20px;
-          position: absolute;
-          top: 20px;
-          right: 20px;
-          font-size: 12px;
-          animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-          0% { opacity: 1; }
-          50% { opacity: 0.7; }
-          100% { opacity: 1; }
-        }
-        
         .footer {
           text-align: center;
           margin-top: 30px;
@@ -210,8 +189,6 @@ app.get('/', (req, res) => {
     </head>
     <body>
       <div class="container">
-        <div class="launch-badge">🚀 Just Launched!</div>
-        
         <div class="success-badge">✨ 100% FREE Tool</div>
         
         <h1>📧 Email Validator Pro</h1>
@@ -266,7 +243,7 @@ test@company.com"></textarea>
         </div>
         
         <div class="footer">
-          Made with ❤️ by You • Powered by Free Hosting
+          Made with ❤️ • Powered by Vercel
         </div>
       </div>
       
@@ -283,7 +260,6 @@ test@company.com"></textarea>
           const validEmails = [];
           const invalidEmails = [];
           
-          // Email validation regex
           const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
           
           emails.forEach(email => {
@@ -295,17 +271,14 @@ test@company.com"></textarea>
             }
           });
           
-          // Update stats
           document.getElementById('totalCount').textContent = emails.length;
           document.getElementById('validCount').textContent = validEmails.length;
           document.getElementById('invalidCount').textContent = invalidEmails.length;
           
-          // Show results
           document.getElementById('validEmails').value = validEmails.join('\\n');
           document.getElementById('invalidEmails').value = invalidEmails.join('\\n');
           document.getElementById('results').style.display = 'block';
           
-          // Smooth scroll to results
           document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
         }
         
@@ -314,43 +287,18 @@ test@company.com"></textarea>
           validEmails.select();
           document.execCommand('copy');
           
-          // Show feedback
           const btn = event.target;
           const originalText = btn.textContent;
           btn.textContent = '✅ Copied!';
-          btn.style.background = '#4CAF50';
           
           setTimeout(() => {
             btn.textContent = originalText;
           }, 2000);
         }
-        
-        // Add sample data on first load
-        window.onload = () => {
-          const urlParams = new URLSearchParams(window.location.search);
-          if (urlParams.get('demo') === 'true') {
-            document.getElementById('emailInput').value = 
-              'john.doe@gmail.com\\nsarah@yahoo.com\\ninvalid.email@\\ntest@company.com\\nbad-format\\nmike@outlook.com';
-          }
-        };
       </script>
     </body>
     </html>
-  `);
-});
-
-// API endpoint for future use
-app.get('/api/validate', (req, res) => {
-  res.json({
-    message: 'API endpoint ready for premium users',
-    status: 'active'
-  });
-});
-
-// Health check
-app.get('/health', (req, res) => {
-  res.json({ status: 'healthy', timestamp: new Date() });
-});
-
-// For Vercel
-module.exports = app;
+  `;
+  
+  res.status(200).setHeader('Content-Type', 'text/html').send(html);
+};
